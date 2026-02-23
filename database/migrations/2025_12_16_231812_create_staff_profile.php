@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('staff_profile', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('staff_id')->nullable()->constrained('staff')->cascadeOnUpdate()->nullOnDelete();
+            $table->foreignId('staff_id')->constrained('staff')->cascadeOnDelete()->unique();
             $table->text('profile_summary')->nullable();
             $table->text('research_interests')->nullable();
             $table->text('publications')->nullable();

@@ -30,7 +30,6 @@ class Staff extends Model
         'staff_phone',
         'staff_email',
         'staff_photo',
-        'staff_profile',
         'staff_cv',
         'staff_has_attachments',
         'staff_qualifications',
@@ -78,5 +77,13 @@ class Staff extends Model
     public function whereabouts()
     {
         return $this->hasMany(StaffWhereabouts::class, 'sw_staff_id');
+    }
+
+    /**
+     * The profile associated with this staff member.
+     */
+    public function profile()
+    {
+        return $this->hasOne(StaffProfile::class, 'staff_id');
     }
 }
