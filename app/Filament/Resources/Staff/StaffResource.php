@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Staff;
 use App\Filament\Resources\Staff\Pages\CreateStaff;
 use App\Filament\Resources\Staff\Pages\EditStaff;
 use App\Filament\Resources\Staff\Pages\ListStaff;
+use App\Filament\Resources\Staff\Pages\StaffOnboarding;
 use App\Filament\Resources\Staff\Pages\ViewStaff;
 use App\Filament\Resources\Staff\Schemas\StaffForm;
 use App\Filament\Resources\Staff\Schemas\StaffInfolist;
@@ -15,7 +16,6 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Relations\Relation;
 
 class StaffResource extends Resource
 {
@@ -53,8 +53,10 @@ class StaffResource extends Resource
         return [
             'index' => ListStaff::route('/'),
             'create' => CreateStaff::route('/create'),
+            'onboarding' => StaffOnboarding::route('/onboarding'),
             'view' => ViewStaff::route('/{record}'),
             'edit' => EditStaff::route('/{record}/edit'),
+
         ];
     }
 }
