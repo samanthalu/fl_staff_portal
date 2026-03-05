@@ -16,9 +16,9 @@ return new class extends Migration
             $table->foreignId('staff_id')->constrained('staff')->cascadeOnDelete()->unique();
             $table->text('profile_summary')->nullable();
             $table->text('research_interests')->nullable();
-            $table->text('publications')->nullable();
             $table->text('awards')->nullable();
             $table->text('professional_memberships')->nullable();
+            $table->string('cv_path')->nullable();
             $table->timestamps();
         });
     }
